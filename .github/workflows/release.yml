@@ -1,0 +1,27 @@
+name: Release 0.2.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - run: cd dist && zip -r ../Trackbound-0.2.0-web.zip .
+      - run: |
+          if ! gh release view v0.2.0 >/dev/null 2>&1; then
+            gh release create v0.2.0 Trackbound-0.2.0-web.zip --target "$GITHUB_SHA" --title "Trackbound 0.2.0" --notes "Local co-op for 1–4 players, experimental train ramps and rooftop gameplay, speed-aware obstacle generation and regression tests."
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
