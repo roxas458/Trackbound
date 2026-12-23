@@ -13,6 +13,7 @@ server.on('connection',socket=>{
  socket.on('message',raw=>{
  let m;try{m=JSON.parse(raw.toString());}catch{return;}
  if(!m||typeof m!=='object')return;
+ if(m.type==='ping'&&Number.isFinite(m.sent)){socket.send(JSON.stringify({type:'pong',sent:m.sent}));return;}
  if(m.type==='join'&&!code&&typeof m.room==='string'&&/^[A-Z0-9]{4,12}$/.test(m.room)){
  const room=rooms.get(m.room)||new Map();
  if(room.size>=4){socket.send(JSON.stringify({type:'error',message:'Room full'}));return;}
