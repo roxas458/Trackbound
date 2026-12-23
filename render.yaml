@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: trackbound-server
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm run server
