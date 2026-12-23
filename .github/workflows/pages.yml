@@ -1,6 +1,8 @@
 name: Deploy Pages
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
 permissions:
   contents: read
   pages: write
@@ -21,6 +23,8 @@ jobs:
           node-version: '22'
       - run: npm install
       - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
