@@ -1,0 +1,3 @@
+let context: AudioContext | undefined;
+export function unlockAudio(){try{context ??= new AudioContext();void context.resume().catch(()=>{});}catch{}}
+export function sound(kind:'coin'|'hit'|'jump'){if(!context||context.state!=='running')return;const o=context.createOscillator(),g=context.createGain(),t=context.currentTime;o.type=kind==='hit'?'triangle':'sine';o.frequency.setValueAtTime(kind==='coin'?880:kind==='jump'?320:110,t);o.frequency.exponentialRampToValueAtTime(kind==='coin'?1320:kind==='jump'?540:55,t+.13);g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);o.connect(g);g.connect(context.destination);o.start();o.stop(t+.2);}
